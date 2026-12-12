@@ -46,4 +46,45 @@ public abstract class Pokemons {
 			return dziviba > 0;
 		}
 
+		// Metodes
+		public void izvairities() {
+			izvairas = true;
+		}
+
+		public boolean sanemtBojajumus(int bojajumi) {
+			if (izvairas) {
+				izvairas = false;
+				return true;
+			}
+
+			dziviba -= bojajumi;
+			if (dziviba < 0)
+				dziviba = 0;
+
+			return false;
+		}
+
+		public void dziedet() {
+			dziviba += 20;
+			if (dziviba > maxDziviba)
+				dziviba = maxDziviba;
+		}
+
+		public void attistities() {
+			if (limenis < 10) {
+				limenis++;
+				speks += 2;
+				maxDziviba += 5;
+				dziviba = maxDziviba;
+			}
+		}
+
+		public String apskatitAtributus() {
+			return "Vārds: " + vards +
+					"\nTips: " + noteiktTipu() +
+					"\nTreneris: " + treneris +
+					"\nLīmenis: " + limenis +
+					"\nDzīvība: " + dziviba + "/" + maxDziviba +
+					"\nUzbrukuma spēks: " + speks;
+		}
 }
