@@ -38,4 +38,33 @@ public class Pokedatnis {
 			}
 		}
 	}
+	
+	// Jauna Pokemona izveide
+		private static void izveidotPokemonu() {
+			String[] tipi = { "Elektriskais", "Ūdens" };
+			String tips = (String) JOptionPane.showInputDialog(null, "Izvēlies Pokémonu tipu:", "Jauns Pokémon",
+					JOptionPane.QUESTION_MESSAGE, null, tipi, tipi[0]);
+
+			if (tips == null)
+				return;
+
+			String vards = JOptionPane.showInputDialog(null, "Ievadi Pokémonu vārdu:");
+			if (vards == null || vards.trim().isEmpty()) {
+				JOptionPane.showMessageDialog(null, "Vārds nav ievadīts!");
+				return;
+			}
+
+			String treneris = JOptionPane.showInputDialog(null, "Ievadi trenera vārdu:");
+			if (treneris == null || treneris.trim().isEmpty()) {
+				JOptionPane.showMessageDialog(null, "Trenera vārds nav ievadīts!");
+				return;
+			}
+
+			if (tips.equals("Elektriskais"))
+				pokemoni.add(new ElektriskaisP(vards.trim(), treneris.trim(), 1));
+			else
+				pokemoni.add(new UdensP(vards.trim(), treneris.trim(), 1));
+
+			JOptionPane.showMessageDialog(null, "Pokémon " + vards + " tika izveidots!");
+		}
 }
