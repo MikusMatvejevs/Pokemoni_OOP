@@ -108,5 +108,36 @@ public class Pokedatnis {
 
 			return null;
 		}
+		
+		// Darbibas ar izveleto Pokemonu
+		private static void darbibasArPokemonu() {
+			Pokemons p = izveletiesPokemonu("Izvēlies Pokémonu:");
+			if (p == null)
+				return;
 
+			String[] darbibas = { "Uzbrukt", "Izvairīties", "Dziedēt", "Attīstīties", "Apskatīt atribūtus" };
+			int izvele = JOptionPane.showOptionDialog(null, "Ko darīt ar " + p.getVards() + "?", "Pokémonu darbības",
+					JOptionPane.DEFAULT_OPTION, JOptionPane.QUESTION_MESSAGE, null, darbibas, darbibas[0]);
+
+			switch (izvele) {
+			case 0:
+				JOptionPane.showMessageDialog(null, p.getVards() + " uzbrukuma spēks: " + p.uzbrukt());
+				break;
+			case 1:
+				p.izvairities();
+				JOptionPane.showMessageDialog(null, p.getVards() + " ir gatavs izvairīties no nākamā uzbrukuma!");
+				break;
+			case 2:
+				p.dziedet();
+				JOptionPane.showMessageDialog(null, p.getVards() + " ir izveseļojies!\n" + p.apskatitAtributus());
+				break;
+			case 3:
+				p.attistities();
+				JOptionPane.showMessageDialog(null, p.getVards() + " attīstījās!\n" + p.apskatitAtributus());
+				break;
+			case 4:
+				JOptionPane.showMessageDialog(null, p.apskatitAtributus());
+				break;
+			}
+		}
 }
