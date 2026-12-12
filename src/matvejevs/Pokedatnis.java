@@ -1,4 +1,4 @@
-package mikus_matvejevs;
+package matvejevs;
 
 public class Pokedatnis {
 
