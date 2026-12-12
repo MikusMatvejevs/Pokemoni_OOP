@@ -82,4 +82,31 @@ public class Pokedatnis {
 
 			JOptionPane.showMessageDialog(null, teksts, "Pokémonu saraksts", JOptionPane.INFORMATION_MESSAGE);
 		}
+		
+		// Izveleta Pokemona sanemsana
+		private static Pokemons izveletiesPokemonu(String pazinojums) {
+			if (pokemoni.size() == 0) {
+				JOptionPane.showMessageDialog(null, "Vispirms izveido Pokémonu!");
+				return null;
+			}
+
+			String[] izveles = new String[pokemoni.size()];
+			for (int i = 0; i < pokemoni.size(); i++) {
+				izveles[i] = (i + 1) + ". " + pokemoni.get(i).getVards() + " (" + pokemoni.get(i).noteiktTipu() + ")";
+			}
+
+			String izvele = (String) JOptionPane.showInputDialog(null, pazinojums, "Pokémonu izvēle",
+					JOptionPane.QUESTION_MESSAGE, null, izveles, izveles[0]);
+
+			if (izvele == null)
+				return null;
+
+			for (int i = 0; i < izveles.length; i++) {
+				if (izveles[i].equals(izvele))
+					return pokemoni.get(i);
+			}
+
+			return null;
+		}
+
 }
