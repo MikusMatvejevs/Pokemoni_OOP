@@ -16,4 +16,34 @@ public abstract class Pokemons {
 			this.speks = speks;
 			izvairas = false;
 		}
+	
+		// Abstraktas metodes
+		public abstract int uzbrukt();
+		public abstract String noteiktTipu();
+
+		// Get metodes
+		public String getVards() {
+			return vards;
+		}
+
+		public String getTreneris() {
+			return treneris;
+		}
+
+		public int getLimenis() {
+			return limenis;
+		}
+
+		public int getDziviba() {
+			return dziviba;
+		}
+
+		public int getSpeks() {
+			return speks;
+		}
+
+		public boolean irDzivs() {
+			return dziviba > 0;
+		}
+
 }
