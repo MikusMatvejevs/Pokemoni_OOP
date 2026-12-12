@@ -16,7 +16,7 @@ public class Pokedatnis {
 			String[] izveles = { "Izveidot Pokémonu", "Apskatīt Pokémonus", "Darbības ar Pokémonu",
 					"Pokémonu turnīrs", "Iziet" };
 
-			int izvele = JOptionPane.showOptionDialog(null, "Izvēlies darbību:", "Pokémonu datubāze",
+			int izvele = JOptionPane.showOptionDialog(null, "Izvēlies darbību:", "Pokémon",
 					JOptionPane.DEFAULT_OPTION, JOptionPane.QUESTION_MESSAGE, null, izveles, izveles[0]);
 
 			if (izvele == -1 || izvele == 4)
@@ -139,5 +139,62 @@ public class Pokedatnis {
 				JOptionPane.showMessageDialog(null, p.apskatitAtributus());
 				break;
 			}
+		}
+		
+		// Divu Pokemonu turnirs
+		private static void turnirs() {
+			if (pokemoni.size() < 2) {
+				JOptionPane.showMessageDialog(null, "Turnīram nepieciešami vismaz divi Pokémoni!");
+				return;
+			}
+
+			Pokemons p1 = izveletiesPokemonu("Izvēlies pirmo Pokémonu:");
+			if (p1 == null)
+				return;
+
+			Pokemons p2 = izveletiesPokemonu("Izvēlies otro Pokémonu:");
+			if (p2 == null)
+				return;
+
+			if (p1 == p2) {
+				JOptionPane.showMessageDialog(null, "Jāizvēlas divi dažādi Pokémoni!");
+				return;
+			}
+
+			String gaita = "";
+			int gajiens = 1;
+
+			while (p1.irDzivs() && p2.irDzivs() && gajiens <= 30) {
+				int bojajumi = p1.uzbrukt();
+				boolean izvairijas = p2.sanemtBojajumus(bojajumi);
+				if (izvairijas)
+					gaita += p2.getVards() + " izvairījās no uzbrukuma!\n";
+				else
+					gaita += p1.getVards() + " uzbruka " + p2.getVards() + " (" + bojajumi + " bojājumi).\n";
+
+				if (p2.irDzivs()) {
+					bojajumi = p2.uzbrukt();
+					izvairijas = p1.sanemtBojajumus(bojajumi);
+					if (izvairijas)
+						gaita += p1.getVards() + " izvairījās no uzbrukuma!\n";
+					else
+						gaita += p2.getVards() + " uzbruka " + p1.getVards() + " (" + bojajumi + " bojājumi).\n";
+				}
+
+				gajiens++;
+			}
+
+			String rezultats;
+			if (p1.getDziviba() > p2.getDziviba())
+				rezultats = "Uzvarēja " + p1.getVards() + "!";
+			else if (p2.getDziviba() > p1.getDziviba())
+				rezultats = "Uzvarēja " + p2.getVards() + "!";
+			else
+				rezultats = "Neizšķirts!";
+
+			JOptionPane.showMessageDialog(null, gaita + "\n" + rezultats + "\n\n" +
+					p1.getVards() + " dzīvība: " + p1.getDziviba() + "\n" +
+					p2.getVards() + " dzīvība: " + p2.getDziviba(), "Turnīra rezultāts",
+					JOptionPane.INFORMATION_MESSAGE);
 		}
 }
