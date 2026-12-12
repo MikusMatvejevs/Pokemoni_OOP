@@ -209,6 +209,11 @@ public class Pokedatnis {
 				return;
 			}
 
+			if (!p1.irDzivs() || !p2.irDzivs()) {
+				JOptionPane.showMessageDialog(null, "Turnīrā nevar piedalīties uzvarēts Pokémons!");
+				return;
+			}
+
 			String gaita = "";
 			int gajiens = 1;
 
