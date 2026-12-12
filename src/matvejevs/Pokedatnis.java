@@ -119,22 +119,70 @@ public class Pokedatnis {
 			int izvele = JOptionPane.showOptionDialog(null, "Ko darīt ar " + p.getVards() + "?", "Pokémonu darbības",
 					JOptionPane.DEFAULT_OPTION, JOptionPane.QUESTION_MESSAGE, null, darbibas, darbibas[0]);
 
+			if (izvele == -1)
+				return;
+
+			if (!p.irDzivs() && izvele != 4) {
+				JOptionPane.showMessageDialog(null, "Šis Pokémon vairs nevar cīnīties!");
+				return;
+			}
+
 			switch (izvele) {
 			case 0:
-				JOptionPane.showMessageDialog(null, p.getVards() + " uzbrukuma spēks: " + p.uzbrukt());
+				Pokemons pretinieks = izveletiesPokemonu("Izvēlies pretinieku:");
+				if (pretinieks == null)
+					return;
+
+				if (p == pretinieks) {
+					JOptionPane.showMessageDialog(null, "Pokémon nevar uzbrukt pats sev!");
+					return;
+				}
+
+				if (!pretinieks.irDzivs()) {
+					JOptionPane.showMessageDialog(null, "Pretinieks jau ir uzvarēts!");
+					return;
+				}
+
+				int bojajumi = p.uzbrukt();
+				boolean izvairijas = pretinieks.sanemtBojajumus(bojajumi);
+
+				String rezultats;
+
+				if (izvairijas)
+					rezultats = pretinieks.getVards() + " izvairījās no uzbrukuma!";
+				else
+					rezultats = p.getVards() + " uzbruka " + pretinieks.getVards() +
+							"!\nBojājumi: " + bojajumi;
+
+				if (!pretinieks.irDzivs())
+					rezultats += "\n\n" + pretinieks.getVards() + " ir uzvarēts!";
+
+				JOptionPane.showMessageDialog(null, rezultats + "\n\n" +
+						pretinieks.apskatitAtributus());
 				break;
+
 			case 1:
 				p.izvairities();
-				JOptionPane.showMessageDialog(null, p.getVards() + " ir gatavs izvairīties no nākamā uzbrukuma!");
+				JOptionPane.showMessageDialog(null, p.getVards() + " ir gatavs izvairīties!");
 				break;
+
 			case 2:
 				p.dziedet();
-				JOptionPane.showMessageDialog(null, p.getVards() + " ir izveseļojies!\n" + p.apskatitAtributus());
+				JOptionPane.showMessageDialog(null, p.getVards() + " ir izveseļojies!\n" +
+						p.apskatitAtributus());
 				break;
+
 			case 3:
+				int vecaisLimenis = p.getLimenis();
 				p.attistities();
-				JOptionPane.showMessageDialog(null, p.getVards() + " attīstījās!\n" + p.apskatitAtributus());
+
+				if (p.getLimenis() == vecaisLimenis)
+					JOptionPane.showMessageDialog(null, "Pokémons jau sasniedzis maksimālo līmeni!");
+				else
+					JOptionPane.showMessageDialog(null, p.getVards() + " attīstījās!\n" +
+							p.apskatitAtributus());
 				break;
+
 			case 4:
 				JOptionPane.showMessageDialog(null, p.apskatitAtributus());
 				break;
