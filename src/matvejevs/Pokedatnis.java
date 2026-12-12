@@ -67,4 +67,19 @@ public class Pokedatnis {
 
 			JOptionPane.showMessageDialog(null, "Pokémon " + vards + " tika izveidots!");
 		}
+		
+		// Visu Pokemonu apskate
+		private static void apskatitPokemonus() {
+			if (pokemoni.size() == 0) {
+				JOptionPane.showMessageDialog(null, "Nav izveidots neviens Pokémon!");
+				return;
+			}
+
+			String teksts = "";
+			for (int i = 0; i < pokemoni.size(); i++) {
+				teksts += (i + 1) + ". " + pokemoni.get(i).apskatitAtributus() + "\n\n";
+			}
+
+			JOptionPane.showMessageDialog(null, teksts, "Pokémonu saraksts", JOptionPane.INFORMATION_MESSAGE);
+		}
 }
