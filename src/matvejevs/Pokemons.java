@@ -4,87 +4,105 @@ public abstract class Pokemons {
 	// Atribūti
 	private String vards, treneris;
 	private int limenis, dziviba, maxDziviba, speks;
-	private boolean izvairas;
-	
+	private boolean izvairas, paralizets;
+
 	// Konstruktors
-		public Pokemons(String vards, String treneris, int limenis, int dziviba, int speks) {
-			this.vards = vards;
-			this.treneris = treneris;
-			this.limenis = limenis;
-			this.dziviba = dziviba;
-			this.maxDziviba = dziviba;
-			this.speks = speks;
+	public Pokemons(String vards, String treneris, int limenis, int dziviba, int speks) {
+		this.vards = vards;
+		this.treneris = treneris;
+		this.limenis = limenis;
+		this.dziviba = dziviba;
+		this.maxDziviba = dziviba;
+		this.speks = speks;
+		izvairas = false;
+		paralizets = false;
+	}
+
+	// Abstraktas metodes
+	public abstract int uzbrukt();
+	public abstract String noteiktTipu();
+
+	// Get metodes
+	public String getVards() {
+		return vards;
+	}
+
+	public String getTreneris() {
+		return treneris;
+	}
+
+	public int getLimenis() {
+		return limenis;
+	}
+
+	public int getDziviba() {
+		return dziviba;
+	}
+
+	public int getSpeks() {
+		return speks;
+	}
+
+	public int getMaxDziviba() {
+		return maxDziviba;
+	}
+
+	public boolean irDzivs() {
+		return dziviba > 0;
+	}
+
+	// Metodes
+	public void izvairities() {
+		izvairas = true;
+	}
+
+	public void paralizet() {
+		paralizets = true;
+	}
+
+	public boolean izlaistGajienu() {
+		if (paralizets) {
+			paralizets = false;
+			return true;
+		}
+		return false;
+	}
+
+	public boolean sanemtBojajumus(int bojajumi) {
+		if (izvairas) {
 			izvairas = false;
-		}
-	
-		// Abstraktas metodes
-		public abstract int uzbrukt();
-		public abstract String noteiktTipu();
-
-		// Get metodes
-		public String getVards() {
-			return vards;
+			return true;
 		}
 
-		public String getTreneris() {
-			return treneris;
+		dziviba -= bojajumi;
+		if (dziviba < 0)
+			dziviba = 0;
+
+		return false;
+	}
+
+	public void dziedet() {
+		dziviba += 20;
+		if (dziviba > maxDziviba)
+			dziviba = maxDziviba;
+	}
+
+	public void attistities() {
+		if (limenis < 10) {
+			limenis++;
+			speks += 2;
+			maxDziviba += 5;
+			dziviba = maxDziviba;
 		}
+	}
 
-		public int getLimenis() {
-			return limenis;
-		}
-
-		public int getDziviba() {
-			return dziviba;
-		}
-
-		public int getSpeks() {
-			return speks;
-		}
-
-		public boolean irDzivs() {
-			return dziviba > 0;
-		}
-
-		// Metodes
-		public void izvairities() {
-			izvairas = true;
-		}
-
-		public boolean sanemtBojajumus(int bojajumi) {
-			if (izvairas) {
-				izvairas = false;
-				return true;
-			}
-
-			dziviba -= bojajumi;
-			if (dziviba < 0)
-				dziviba = 0;
-
-			return false;
-		}
-
-		public void dziedet() {
-			dziviba += 20;
-			if (dziviba > maxDziviba)
-				dziviba = maxDziviba;
-		}
-
-		public void attistities() {
-			if (limenis < 10) {
-				limenis++;
-				speks += 2;
-				maxDziviba += 5;
-				dziviba = maxDziviba;
-			}
-		}
-
-		public String apskatitAtributus() {
-			return "Vārds: " + vards +
-					"\nTips: " + noteiktTipu() +
-					"\nTreneris: " + treneris +
-					"\nLīmenis: " + limenis +
-					"\nDzīvība: " + dziviba + "/" + maxDziviba +
-					"\nUzbrukuma spēks: " + speks;
-		}
+	public String apskatitAtributus() {
+		return "Vārds: " + vards +
+				"\nTips: " + noteiktTipu() +
+				"\nTreneris: " + treneris +
+				"\nLīmenis: " + limenis +
+				"\nDzīvība: " + dziviba + "/" + maxDziviba +
+				"\nUzbrukuma spēks: " + speks +
+				"\nStatuss: " + (paralizets ? "Paralizēts" : "Normāls");
+	}
 }
