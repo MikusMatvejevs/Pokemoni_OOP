@@ -14,7 +14,7 @@ public class Pokedatnis {
 	// Galvena izvelne
 	public static void sakums() {
 		while (true) {
-			String[] izveles = { "Izveidot Pokémonu", "Apskatīt Pokémonus", "Darbības ar Pokémonu",
+			String[] izveles = { "Izveidot Pokémonu", "Apskatīt Pokémonus", "Pokémonu pārvaldība",
 					"Pokémonu turnīrs", "Iziet" };
 
 			int izvele = JOptionPane.showOptionDialog(null, "Izvēlies darbību:", "Pokémon",
@@ -280,11 +280,12 @@ public class Pokedatnis {
 						}
 					}
 				}
-			}		
+						
 				gaita += p1.getVards() + " HP: " + p1.getDziviba() + " | " 
 						+ p2.getVards() + " HP: " + p2.getDziviba() + "\n";
-				
 				gajiens++;
+				}
+				
 			
 			}
 			
@@ -316,5 +317,5 @@ public class Pokedatnis {
 
 			JOptionPane.showMessageDialog(null, ritjosla, "Pokémonu turnīrs",
 					JOptionPane.INFORMATION_MESSAGE);
-		}
+}
 }

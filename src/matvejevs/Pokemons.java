@@ -3,7 +3,7 @@ package matvejevs;
 public abstract class Pokemons {
 	// Atribūti
 	private String vards, treneris;
-	private int limenis, dziviba, maxDziviba, speks;
+	private int limenis, dziviba, maxDziviba, speks, attelaNumurs;
 	private boolean izvairas, paralizets;
 
 	// Konstruktors
@@ -14,6 +14,7 @@ public abstract class Pokemons {
 		this.dziviba = dziviba;
 		this.maxDziviba = dziviba;
 		this.speks = speks;
+		attelaNumurs = (int)(Math.random() * 2) + 1;
 		izvairas = false;
 		paralizets = false;
 	}
@@ -45,6 +46,10 @@ public abstract class Pokemons {
 
 	public int getMaxDziviba() {
 		return maxDziviba;
+	}
+	
+	public int getAttelaNumurs() {
+	    return attelaNumurs;
 	}
 
 	public boolean irDzivs() {
