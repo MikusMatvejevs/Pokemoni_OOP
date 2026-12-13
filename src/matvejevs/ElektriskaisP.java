@@ -16,4 +16,8 @@ public class ElektriskaisP extends Pokemons {
 	public String noteiktTipu() {
 		return "Elektriskais";
 	}
+	
+	public boolean paralizetPretinieku() {
+		return Math.random() < 0.30;
+	}
 }
