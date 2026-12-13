@@ -1,5 +1,6 @@
 package matvejevs;
-
+import javax.swing.JScrollPane;
+import javax.swing.JTextArea;
 import java.util.ArrayList;
 import javax.swing.JOptionPane;
 
@@ -126,6 +127,11 @@ public class Pokedatnis {
 				JOptionPane.showMessageDialog(null, "Šis Pokémon vairs nevar cīnīties!");
 				return;
 			}
+			
+			if (izvele != 4 && p.izlaistGajienu()) {
+				JOptionPane.showMessageDialog(null, p.getVards() + " ir paralizēts un izlaiž gājienu!");
+				return;
+			}
 
 			switch (izvele) {
 			case 0:
@@ -153,6 +159,13 @@ public class Pokedatnis {
 				else
 					rezultats = p.getVards() + " uzbruka " + pretinieks.getVards() +
 							"!\nBojājumi: " + bojajumi;
+				
+				if (!izvairijas && pretinieks.irDzivs() && p instanceof ElektriskaisP) {
+					if (((ElektriskaisP)p).paralizetPretinieku()) {
+						pretinieks.paralizet();
+						rezultats += "\n" + pretinieks.getVards() + " tika paralizēts!";
+					}
+				}
 
 				if (!pretinieks.irDzivs())
 					rezultats += "\n\n" + pretinieks.getVards() + " ir uzvarēts!";
@@ -167,11 +180,14 @@ public class Pokedatnis {
 				break;
 
 			case 2:
-				p.dziedet();
-				JOptionPane.showMessageDialog(null, p.getVards() + " ir izveseļojies!\n" +
-						p.apskatitAtributus());
+				if (p.getDziviba() == p.getMaxDziviba()) {
+					JOptionPane.showMessageDialog(null, "Šim Pokémon jau ir maksimāla dzīvība!");
+				} else {
+					p.dziedet();
+					JOptionPane.showMessageDialog(null, p.getVards() + " ir izveseļojies!\n" +
+							p.apskatitAtributus());
+				}
 				break;
-
 			case 3:
 				int vecaisLimenis = p.getLimenis();
 				p.attistities();
