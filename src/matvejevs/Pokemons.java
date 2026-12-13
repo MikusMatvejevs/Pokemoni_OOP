@@ -74,16 +74,19 @@ public abstract class Pokemons {
 	}
 
 	public boolean sanemtBojajumus(int bojajumi) {
-		if (izvairas) {
-			izvairas = false;
-			return true;
-		}
+	    if (izvairas) {
+	        izvairas = false;
 
-		dziviba -= bojajumi;
-		if (dziviba < 0)
-			dziviba = 0;
+	        if (Math.random() < 0.7) {
+	            return true;
+	        }
+	    }
 
-		return false;
+	    dziviba -= bojajumi;
+	    if (dziviba < 0)
+	        dziviba = 0;
+
+	    return false;
 	}
 
 	public void dziedet() {

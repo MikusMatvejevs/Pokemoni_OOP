@@ -1,6 +1,4 @@
 package matvejevs;
-import javax.swing.JScrollPane;
-import javax.swing.JTextArea;
 import java.util.ArrayList;
 import javax.swing.JOptionPane;
 
@@ -117,7 +115,7 @@ public class Pokedatnis {
 				return;
 
 			String[] darbibas = { "Dziedēt", "Attīstīties", "Apskatīt atribūtus" };
-			int izvele = JOptionPane.showOptionDialog(null, "Ko darīt ar " + p.getVards() + "?", "Pokémonu darbības",
+			int izvele = JOptionPane.showOptionDialog(null, "Ko darīt ar " + p.getVards() + "?", "Pokémonu pārvaldība",
 					JOptionPane.DEFAULT_OPTION, JOptionPane.QUESTION_MESSAGE, null, darbibas, darbibas[0]);
 
 			if (izvele == -1)
@@ -157,110 +155,155 @@ public class Pokedatnis {
 				return;
 			}
 
-			Pokemons p1 = izveletiesPokemonu("Izvēlies pirmo Pokémonu:");
-			if (p1 == null)
+			Pokemons speletajs = izveletiesPokemonu("Izvēlies savu Pokémonu:");
+			if (speletajs == null)
 				return;
 
-			Pokemons p2 = izveletiesPokemonu("Izvēlies otro Pokémonu:");
-			if (p2 == null)
+			Pokemons dators = izveletiesPokemonu("Izvēlies otro Pokémonu:");
+			if (dators == null)
 				return;
 
-			if (p1 == p2) {
+			if (speletajs == dators) {
 				JOptionPane.showMessageDialog(null, "Jāizvēlas divi dažādi Pokémoni!");
 				return;
 			}
 
-			if (!p1.irDzivs() || !p2.irDzivs()) {
+			if (!speletajs.irDzivs() || !dators.irDzivs()) {
 				JOptionPane.showMessageDialog(null, "Turnīrā nevar piedalīties uzvarēts Pokémons!");
 				return;
 			}
 
-			String gaita = "";
 			int gajiens = 1;
+			boolean padevas = false;
 
-			while (p1.irDzivs() && p2.irDzivs() && gajiens <= 30) {
-				gaita += "\n========== GĀJIENS " + gajiens + " ==========\n";
+			while (speletajs.irDzivs() && dators.irDzivs() && gajiens <= 30) {
 				
-				// Pirma Pokemona uzbrukums
-				if (p1.izlaistGajienu()) {
-					gaita += p1.getVards() + " ir paralizēts un izlaiž gājienu!\n";
+				String gaita = "\n========== GĀJIENS " + gajiens + " ==========\n";
+				
+				// Speletaja gajiens
+				if (speletajs.izlaistGajienu()) {
+					gaita += speletajs.getVards() + " ir paralizēts un izlaiž gājienu!\n";
 				}else {
-					int bojajumi = p1.uzbrukt();
-					boolean izvairijas = p2.sanemtBojajumus(bojajumi);
-					
-					if (izvairijas) {
-						gaita += p2.getVards() + " izvairījās no uzbrukuma!\n";
-					} else {
-						gaita += p1.getVards() + " uzbruka " + p2.getVards() +
-								" (" + bojajumi + " bojājumi).\n";
+					String[] darbibas = { "Uzbrukt", "Izvairīties", "Padoties" };
 
-						if (p2.irDzivs() && p1 instanceof ElektriskaisP) {
-							if (((ElektriskaisP)p1).paralizetPretinieku()) {
-								p2.paralizet();
-								gaita += p2.getVards() + " tika paralizēts!\n";
-							}
+					String informacija = "Tavs Pokémon: " + speletajs.getVards()
+							+ "\nDzīvība: " + speletajs.getDziviba() + "/" + speletajs.getMaxDziviba()
+							+ "\n\nPretinieks: " + dators.getVards()
+							+ "\nDzīvība: " + dators.getDziviba() + "/" + dators.getMaxDziviba()
+							+ "\n\nIzvēlies savu gājienu:";
+
+					int izvele = JOptionPane.showOptionDialog(null, informacija,
+							"Tavs gājiens", JOptionPane.DEFAULT_OPTION,
+							JOptionPane.QUESTION_MESSAGE, null, darbibas, darbibas[0]);
+
+					if (izvele == -1)
+						return;
+
+					if (izvele == 2) {
+						padevas = true;
+						break;
+					}
+
+					if (izvele == 0) {
+						gaita += veiktUzbrukumu(speletajs, dators);
+					} else {
+						speletajs.izvairities();
+						gaita += speletajs.getVards() + " gatavojas izvairīties!\n";
+					}
+				}
+
+				// Datora gajiens
+				if (dators.irDzivs()) {
+
+					if (dators.izlaistGajienu()) {
+						gaita += dators.getVards() + " ir paralizēts un izlaiž gājienu!\n";
+					} else {
+						int datoraIzvele = izveletiesDatoraGajienu(dators);
+
+						if (datoraIzvele == 0) {
+							gaita += veiktUzbrukumu(dators, speletajs);
+						} else {
+							dators.izvairities();
+							gaita += dators.getVards() + " gatavojas izvairīties!\n";
 						}
 					}
 				}
 
-				if (p2.irDzivs()) {
-					
-					if (p2.izlaistGajienu()) {
-						gaita += p2.getVards() + " ir paralizēts un izlaiž gājienu!\n";
-					}else {
-					int bojajumi = p2.uzbrukt();
-					boolean izvairijas = p1.sanemtBojajumus(bojajumi);
-					
-					if (izvairijas) {
-						gaita += p1.getVards() + " izvairījās no uzbrukuma!\n";
-					} else {
-						gaita += p2.getVards() + " uzbruka " + p1.getVards() +
-								" (" + bojajumi + " bojājumi).\n";
+				gaita += "\n" + speletajs.getVards() + " HP: " + speletajs.getDziviba()
+						+ " | " + dators.getVards() + " HP: " + dators.getDziviba();
 
-						if (p1.irDzivs() && p2 instanceof ElektriskaisP) {
-							if (((ElektriskaisP)p2).paralizetPretinieku()) {
-								p1.paralizet();
-								gaita += p1.getVards() + " tika paralizēts!\n";
-							}
-						}
-					}
-				}
-						
-				gaita += p1.getVards() + " HP: " + p1.getDziviba() + " | " 
-						+ p2.getVards() + " HP: " + p2.getDziviba() + "\n";
+				JOptionPane.showMessageDialog(null, gaita, "Pokémonu turnīrs",
+						JOptionPane.INFORMATION_MESSAGE);
+
 				gajiens++;
-				}
-				
-			
 			}
-			
+
+			// Turnira rezultats
 			String rezultats;
-			
-			if (!p1.irDzivs())
-				rezultats = "Uzvarēja " + p2.getVards() + "!";
-			else if (!p2.irDzivs())
-				rezultats = "Uzvarēja " + p1.getVards() + "!";
-			else if (p1.getDziviba() > p2.getDziviba())
-				rezultats = "Pēc 30 gājieniem uzvarēja " + p1.getVards() + "!";
-			else if (p2.getDziviba() > p1.getDziviba())
-				rezultats = "Pēc 30 gājieniem uzvarēja " + p2.getVards() + "!";
+
+			if (padevas)
+				rezultats = "Tu padevies! Uzvarēja " + dators.getVards() + "!";
+			else if (!speletajs.irDzivs())
+				rezultats = "Uzvarēja " + dators.getVards() + "!";
+			else if (!dators.irDzivs())
+				rezultats = "Uzvarēja " + speletajs.getVards() + "!";
+			else if (speletajs.getDziviba() > dators.getDziviba())
+				rezultats = "Pēc 30 gājieniem uzvarēja " + speletajs.getVards() + "!";
+			else if (dators.getDziviba() > speletajs.getDziviba())
+				rezultats = "Pēc 30 gājieniem uzvarēja " + dators.getVards() + "!";
 			else
 				rezultats = "Turnīrs beidzās neizšķirti!";
 
+			JOptionPane.showMessageDialog(null,
+					rezultats + "\n\n" +
+					speletajs.getVards() + " HP: " + speletajs.getDziviba() + "\n" +
+					dators.getVards() + " HP: " + dators.getDziviba(),
+					"Turnīra rezultāts", JOptionPane.INFORMATION_MESSAGE);
+		}
 
-			gaita += "\n========== TURNĪRA REZULTĀTS ==========\n";
-			gaita += rezultats + "\n\n";
-			gaita += p1.getVards() + " dzīvība: " + p1.getDziviba() + "\n";
-			gaita += p2.getVards() + " dzīvība: " + p2.getDziviba();
+		// Datora gajiena izvele
+		private static int izveletiesDatoraGajienu(Pokemons dators) {
 
-			JTextArea laukums = new JTextArea(gaita, 18, 45);
-			laukums.setEditable(false);
-			laukums.setLineWrap(true);
-			laukums.setWrapStyleWord(true);
+			// Ja dziviba ir maza, dators biežak izvairas
+			if (dators.getDziviba() <= dators.getMaxDziviba() / 3) {
+				if (Math.random() < 0.6)
+					return 1;
+			}
 
-			JScrollPane ritjosla = new JScrollPane(laukums);
+			// 20% iespeja izvairities
+			if (Math.random() < 0.2)
+				return 1;
 
-			JOptionPane.showMessageDialog(null, ritjosla, "Pokémonu turnīrs",
-					JOptionPane.INFORMATION_MESSAGE);
-}
+			// Citadi uzbrukt
+			return 0;
+		}
+
+		// Uzbrukuma izpilde
+		private static String veiktUzbrukumu(Pokemons uzbrucejs, Pokemons aizsargs) {
+
+			int bojajumi = uzbrucejs.uzbrukt();
+			boolean izvairijas = aizsargs.sanemtBojajumus(bojajumi);
+
+			if (izvairijas) {
+				return aizsargs.getVards() + " izvairījās no uzbrukuma!\n";
+			}
+
+			String pazinojums = uzbrucejs.getVards() + " uzbruka "
+					+ aizsargs.getVards() + "! Bojājumi: " + bojajumi + "\n";
+
+			// Elektriskajam Pokemonam ir iespeja paralizet pretinieku
+			if (aizsargs.irDzivs() && uzbrucejs instanceof ElektriskaisP) {
+				if (((ElektriskaisP) uzbrucejs).paralizetPretinieku()) {
+					aizsargs.paralizet();
+					pazinojums += aizsargs.getVards() + " tika paralizēts!\n";
+				}
+			}
+
+			if (!aizsargs.irDzivs()) {
+				pazinojums += aizsargs.getVards() + " ir uzvarēts!\n";
+			}
+
+			return pazinojums;
+		}
+
 }
