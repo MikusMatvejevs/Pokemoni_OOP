@@ -116,70 +116,15 @@ public class Pokedatnis {
 			if (p == null)
 				return;
 
-			String[] darbibas = { "Uzbrukt", "Izvairīties", "Dziedēt", "Attīstīties", "Apskatīt atribūtus" };
+			String[] darbibas = { "Dziedēt", "Attīstīties", "Apskatīt atribūtus" };
 			int izvele = JOptionPane.showOptionDialog(null, "Ko darīt ar " + p.getVards() + "?", "Pokémonu darbības",
 					JOptionPane.DEFAULT_OPTION, JOptionPane.QUESTION_MESSAGE, null, darbibas, darbibas[0]);
 
 			if (izvele == -1)
 				return;
 
-			if (!p.irDzivs() && izvele != 4) {
-				JOptionPane.showMessageDialog(null, "Šis Pokémon vairs nevar cīnīties!");
-				return;
-			}
-			
-			if (izvele != 4 && p.izlaistGajienu()) {
-				JOptionPane.showMessageDialog(null, p.getVards() + " ir paralizēts un izlaiž gājienu!");
-				return;
-			}
-
 			switch (izvele) {
 			case 0:
-				Pokemons pretinieks = izveletiesPokemonu("Izvēlies pretinieku:");
-				if (pretinieks == null)
-					return;
-
-				if (p == pretinieks) {
-					JOptionPane.showMessageDialog(null, "Pokémon nevar uzbrukt pats sev!");
-					return;
-				}
-
-				if (!pretinieks.irDzivs()) {
-					JOptionPane.showMessageDialog(null, "Pretinieks jau ir uzvarēts!");
-					return;
-				}
-
-				int bojajumi = p.uzbrukt();
-				boolean izvairijas = pretinieks.sanemtBojajumus(bojajumi);
-
-				String rezultats;
-
-				if (izvairijas)
-					rezultats = pretinieks.getVards() + " izvairījās no uzbrukuma!";
-				else
-					rezultats = p.getVards() + " uzbruka " + pretinieks.getVards() +
-							"!\nBojājumi: " + bojajumi;
-				
-				if (!izvairijas && pretinieks.irDzivs() && p instanceof ElektriskaisP) {
-					if (((ElektriskaisP)p).paralizetPretinieku()) {
-						pretinieks.paralizet();
-						rezultats += "\n" + pretinieks.getVards() + " tika paralizēts!";
-					}
-				}
-
-				if (!pretinieks.irDzivs())
-					rezultats += "\n\n" + pretinieks.getVards() + " ir uzvarēts!";
-
-				JOptionPane.showMessageDialog(null, rezultats + "\n\n" +
-						pretinieks.apskatitAtributus());
-				break;
-
-			case 1:
-				p.izvairities();
-				JOptionPane.showMessageDialog(null, p.getVards() + " ir gatavs izvairīties!");
-				break;
-
-			case 2:
 				if (p.getDziviba() == p.getMaxDziviba()) {
 					JOptionPane.showMessageDialog(null, "Šim Pokémon jau ir maksimāla dzīvība!");
 				} else {
@@ -188,7 +133,7 @@ public class Pokedatnis {
 							p.apskatitAtributus());
 				}
 				break;
-			case 3:
+			case 1:
 				int vecaisLimenis = p.getLimenis();
 				p.attistities();
 
@@ -199,7 +144,7 @@ public class Pokedatnis {
 							p.apskatitAtributus());
 				break;
 
-			case 4:
+			case 2:
 				JOptionPane.showMessageDialog(null, p.apskatitAtributus());
 				break;
 			}
