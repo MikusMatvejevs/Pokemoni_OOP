@@ -234,36 +234,87 @@ public class Pokedatnis {
 			int gajiens = 1;
 
 			while (p1.irDzivs() && p2.irDzivs() && gajiens <= 30) {
-				int bojajumi = p1.uzbrukt();
-				boolean izvairijas = p2.sanemtBojajumus(bojajumi);
-				if (izvairijas)
-					gaita += p2.getVards() + " izvairījās no uzbrukuma!\n";
-				else
-					gaita += p1.getVards() + " uzbruka " + p2.getVards() + " (" + bojajumi + " bojājumi).\n";
+				gaita += "\n========== GĀJIENS " + gajiens + " ==========\n";
+				
+				// Pirma Pokemona uzbrukums
+				if (p1.izlaistGajienu()) {
+					gaita += p1.getVards() + " ir paralizēts un izlaiž gājienu!\n";
+				}else {
+					int bojajumi = p1.uzbrukt();
+					boolean izvairijas = p2.sanemtBojajumus(bojajumi);
+					
+					if (izvairijas) {
+						gaita += p2.getVards() + " izvairījās no uzbrukuma!\n";
+					} else {
+						gaita += p1.getVards() + " uzbruka " + p2.getVards() +
+								" (" + bojajumi + " bojājumi).\n";
 
-				if (p2.irDzivs()) {
-					bojajumi = p2.uzbrukt();
-					izvairijas = p1.sanemtBojajumus(bojajumi);
-					if (izvairijas)
-						gaita += p1.getVards() + " izvairījās no uzbrukuma!\n";
-					else
-						gaita += p2.getVards() + " uzbruka " + p1.getVards() + " (" + bojajumi + " bojājumi).\n";
+						if (p2.irDzivs() && p1 instanceof ElektriskaisP) {
+							if (((ElektriskaisP)p1).paralizetPretinieku()) {
+								p2.paralizet();
+								gaita += p2.getVards() + " tika paralizēts!\n";
+							}
+						}
+					}
 				}
 
+				if (p2.irDzivs()) {
+					
+					if (p2.izlaistGajienu()) {
+						gaita += p2.getVards() + " ir paralizēts un izlaiž gājienu!\n";
+					}else {
+					int bojajumi = p2.uzbrukt();
+					boolean izvairijas = p1.sanemtBojajumus(bojajumi);
+					
+					if (izvairijas) {
+						gaita += p1.getVards() + " izvairījās no uzbrukuma!\n";
+					} else {
+						gaita += p2.getVards() + " uzbruka " + p1.getVards() +
+								" (" + bojajumi + " bojājumi).\n";
+
+						if (p1.irDzivs() && p2 instanceof ElektriskaisP) {
+							if (((ElektriskaisP)p2).paralizetPretinieku()) {
+								p1.paralizet();
+								gaita += p1.getVards() + " tika paralizēts!\n";
+							}
+						}
+					}
+				}
+			}		
+				gaita += p1.getVards() + " HP: " + p1.getDziviba() + " | " 
+						+ p2.getVards() + " HP: " + p2.getDziviba() + "\n";
+				
 				gajiens++;
+			
 			}
-
+			
 			String rezultats;
-			if (p1.getDziviba() > p2.getDziviba())
-				rezultats = "Uzvarēja " + p1.getVards() + "!";
-			else if (p2.getDziviba() > p1.getDziviba())
+			
+			if (!p1.irDzivs())
 				rezultats = "Uzvarēja " + p2.getVards() + "!";
+			else if (!p2.irDzivs())
+				rezultats = "Uzvarēja " + p1.getVards() + "!";
+			else if (p1.getDziviba() > p2.getDziviba())
+				rezultats = "Pēc 30 gājieniem uzvarēja " + p1.getVards() + "!";
+			else if (p2.getDziviba() > p1.getDziviba())
+				rezultats = "Pēc 30 gājieniem uzvarēja " + p2.getVards() + "!";
 			else
-				rezultats = "Neizšķirts!";
+				rezultats = "Turnīrs beidzās neizšķirti!";
 
-			JOptionPane.showMessageDialog(null, gaita + "\n" + rezultats + "\n\n" +
-					p1.getVards() + " dzīvība: " + p1.getDziviba() + "\n" +
-					p2.getVards() + " dzīvība: " + p2.getDziviba(), "Turnīra rezultāts",
+
+			gaita += "\n========== TURNĪRA REZULTĀTS ==========\n";
+			gaita += rezultats + "\n\n";
+			gaita += p1.getVards() + " dzīvība: " + p1.getDziviba() + "\n";
+			gaita += p2.getVards() + " dzīvība: " + p2.getDziviba();
+
+			JTextArea laukums = new JTextArea(gaita, 18, 45);
+			laukums.setEditable(false);
+			laukums.setLineWrap(true);
+			laukums.setWrapStyleWord(true);
+
+			JScrollPane ritjosla = new JScrollPane(laukums);
+
+			JOptionPane.showMessageDialog(null, ritjosla, "Pokémonu turnīrs",
 					JOptionPane.INFORMATION_MESSAGE);
 		}
 }
