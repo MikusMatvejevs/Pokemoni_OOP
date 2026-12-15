@@ -1,6 +1,13 @@
 package matvejevs;
 import java.util.ArrayList;
 import javax.swing.JOptionPane;
+import java.awt.BorderLayout;
+import java.awt.Image;
+import java.net.URL;
+import javax.swing.ImageIcon;
+import javax.swing.JLabel;
+import javax.swing.JPanel;
+import javax.swing.SwingConstants;
 
 public class Pokedatnis {
 	private static ArrayList<Pokemons> pokemoni = new ArrayList<Pokemons>();
@@ -59,14 +66,53 @@ public class Pokedatnis {
 				return;
 			}
 
-			if (tips.equals("Elektriskais"))
-				pokemoni.add(new ElektriskaisP(vards.trim(), treneris.trim(), 1));
-			else
-				pokemoni.add(new UdensP(vards.trim(), treneris.trim(), 1));
+			Pokemons jaunaisPokemons;
 
-			JOptionPane.showMessageDialog(null, "Pokémon " + vards + " tika izveidots!");
+			if (tips.equals("Elektriskais"))
+			    jaunaisPokemons = new ElektriskaisP(vards.trim(), treneris.trim(), 1);
+			else
+			    jaunaisPokemons = new UdensP(vards.trim(), treneris.trim(), 1);
+			
+			pokemoni.add(jaunaisPokemons);
+			paraditIzveidotoPokemonu(jaunaisPokemons);
 		}
 		
+		// Izveidota Pokemona attelosana
+		private static void paraditIzveidotoPokemonu(Pokemons p) {
+
+		    String tips;
+
+		    if (p.noteiktTipu().equals("Elektriskais"))
+		        tips = "elektriskais";
+		    else
+		        tips = "udens";
+
+		    String nosaukums = tips + p.getAttelaNumurs() + "_idle.png";
+
+		    URL resurss = Pokedatnis.class.getResource("/atteli/" + nosaukums);
+
+		    if (resurss == null) {
+		        JOptionPane.showMessageDialog(null,
+		                "Pokémon izveidots, bet attēlu neizdevās atrast: " + nosaukums);
+		        return;
+		    }
+
+		    Image bilde = new ImageIcon(resurss).getImage();
+		    bilde = bilde.getScaledInstance(220, 180, Image.SCALE_SMOOTH);
+
+		    JLabel virsraksts = new JLabel("Jūsu Pokémons:", SwingConstants.CENTER);
+		    JLabel attels = new JLabel(new ImageIcon(bilde), SwingConstants.CENTER);
+		    JLabel vards = new JLabel(p.getVards(), SwingConstants.CENTER);
+
+		    JPanel panelis = new JPanel(new BorderLayout(5, 5));
+
+		    panelis.add(virsraksts, BorderLayout.NORTH);
+		    panelis.add(attels, BorderLayout.CENTER);
+		    panelis.add(vards, BorderLayout.SOUTH);
+
+		    JOptionPane.showMessageDialog(null, panelis,
+		            "Pokémon izveidots!", JOptionPane.INFORMATION_MESSAGE);
+		}
 		// Visu Pokemonu apskate
 		private static void apskatitPokemonus() {
 			if (pokemoni.size() == 0) {
