@@ -117,4 +117,23 @@ public abstract class Pokemons {
 				"\nUzbrukuma spēks: " + speks +
 				"\nStatuss: " + (paralizets ? "Paralizēts" : "Normāls");
 	}
+	
+	// Parbauda vai Pokemons ir izvairījies
+	public boolean irIzvairas() {
+	    return izvairas;
+	}
+
+	// Saglabato datu atjaunosana
+	public void atjaunotSaglabatosDatus(int limenis, int dziviba,
+	        int maxDziviba, int speks, int attelaNumurs,
+	        boolean izvairas, boolean paralizets) {
+
+	    this.limenis = limenis;
+	    this.dziviba = dziviba;
+	    this.maxDziviba = maxDziviba;
+	    this.speks = speks;
+	    this.attelaNumurs = attelaNumurs;
+	    this.izvairas = izvairas;
+	    this.paralizets = paralizets;
+	}
 }

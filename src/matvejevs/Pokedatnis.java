@@ -11,15 +11,28 @@ public class Pokedatnis {
 	private static ArrayList<Pokemons> pokemoni = new ArrayList<Pokemons>();
 
 	public static void main(String[] args) {
-		Skana.ieladetSkanas();
-		sakums();
+	    Skana.ieladetSkanas();
+
+	    if (Saglabasana.irSaglabajums()) {
+	        Saglabasana.ieladet(pokemoni);
+	    }
+
+	    sakums();
 	}
 
 	// Galvena izvelne
 	public static void sakums() {
 		while (true) {
-			String[] izveles = { "Izveidot Pokémonu", "Apskatīt Pokémonus", "Pokémonu pārvaldība",
-					"Pokémonu turnīrs", "Iziet" };
+			String[] izveles = {
+			        "Izveidot Pokémonu",
+			        "Apskatīt Pokémonus",
+			        "Pokémonu pārvaldība",
+			        "Pokémonu turnīrs",
+			        "Saglabāt spēli",
+			        "Ielādēt spēli",
+			        "Sākt no jauna",
+			        "Iziet"
+			};
 
 			int izvele = JOptionPane.showOptionDialog(null, "Izvēlies darbību:", "Pokémon",
 					JOptionPane.DEFAULT_OPTION, JOptionPane.QUESTION_MESSAGE, null, izveles, izveles[0]);
@@ -28,7 +41,7 @@ public class Pokedatnis {
 			    Skana.klikskana();
 			}
 
-			if (izvele == -1 || izvele == 4)
+			if (izvele == -1 || izvele == 7)
 				return;
 
 			switch (izvele) {
@@ -44,6 +57,46 @@ public class Pokedatnis {
 			case 3:
 				Turnirs.turnirs(pokemoni);
 				break;
+			case 4:
+			    Saglabasana.saglabat(pokemoni);
+			    break;
+
+			case 5:
+			    if (!Saglabasana.irSaglabajums()) {
+			        JOptionPane.showMessageDialog(null,
+			                "Nav atrasts saglabājuma fails!");
+			        break;
+			    }
+
+			    int ieladesana = JOptionPane.showConfirmDialog(null,
+			            "Vai vēlies ielādēt saglabājumu?\nEsošais progress tiks aizvietots.",
+			            "Ielādēt spēli",
+			            JOptionPane.YES_NO_OPTION);
+
+			    if (ieladesana == JOptionPane.YES_OPTION) {
+			        Saglabasana.ieladet(pokemoni);
+			    }
+			    break;
+
+			case 6:
+			    int apstiprinajums = JOptionPane.showConfirmDialog(null,
+			            "Vai tiešām vēlies sākt no jauna?\nViss progress tiks dzēsts!",
+			            "Sākt no jauna",
+			            JOptionPane.YES_NO_OPTION,
+			            JOptionPane.WARNING_MESSAGE);
+
+			    if (apstiprinajums == JOptionPane.YES_OPTION) {
+			        pokemoni.clear();
+
+			        if (Saglabasana.dzestSaglabajumu()) {
+			            JOptionPane.showMessageDialog(null,
+			                    "Progress veiksmīgi izdzēsts!");
+			        } else {
+			            JOptionPane.showMessageDialog(null,
+			                    "Progress notīrīts, bet saglabājuma failu neizdevās izdzēst!");
+			        }
+			    }
+			    break;
 			}
 		}
 	}
