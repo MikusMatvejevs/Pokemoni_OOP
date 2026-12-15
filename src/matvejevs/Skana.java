@@ -7,51 +7,64 @@ import javax.sound.sampled.Clip;
 
 public class Skana {
 
-	private static Clip clip;
+    private static Clip clickClip;
+    private static Clip attackClip;
+    private static Clip createClip;
 
-	// Skanas atskanosana
-	public static void atskanot(String failaNosaukums) {
+    // Skanu ieladesana
+    public static void ieladetSkanas() {
+        clickClip = ieladetSkanu("click.wav");
+        attackClip = ieladetSkanu("attack.wav");
+        createClip = ieladetSkanu("create.wav");
+    }
 
-		try {
-			URL resurss = Skana.class.getResource("/skanas/" + failaNosaukums);
+    // Vienas skanas ieladesana
+    private static Clip ieladetSkanu(String failaNosaukums) {
+        try {
+            URL resurss = Skana.class.getResource("/skanas/" + failaNosaukums);
 
-			if (resurss == null) {
-				System.out.println("Skanas fails nav atrasts: " + failaNosaukums);
-				return;
-			}
+            if (resurss == null) {
+                System.out.println("Skanas fails nav atrasts: " + failaNosaukums);
+                return null;
+            }
 
-			// Aptur ieprieksejo skanu
-			if (clip != null) {
-				clip.stop();
-				clip.close();
-			}
+            AudioInputStream audio = AudioSystem.getAudioInputStream(resurss);
+            Clip skana = AudioSystem.getClip();
+            skana.open(audio);
+            audio.close();
 
-			AudioInputStream audio = AudioSystem.getAudioInputStream(resurss);
+            return skana;
 
-			clip = AudioSystem.getClip();
-			clip.open(audio);
+        } catch (Exception e) {
+            System.out.println("Neizdevas ieladet skanu: " + failaNosaukums
+                    + " - " + e.getMessage());
+            return null;
+        }
+    }
 
-			audio.close();
+    // Skanas atskanosana
+    private static void atskanot(Clip skana) {
+        if (skana != null) {
+            if (skana.isRunning())
+                skana.stop();
 
-			clip.start();
+            skana.setFramePosition(0);
+            skana.start();
+        }
+    }
 
-		} catch (Exception e) {
-			System.out.println("Neizdevas atskanot skanu: " + e.getMessage());
-		}
-	}
-	
-	// Klikskanas atskanosana
-	public static void klikskana() {
-	    atskanot("click.wav");
-	}
-	
-	// Uzbrukuma skanas atskanosana
-	public static void uzbrukumaSkana() {
-	    atskanot("attack.wav");
-	}
+    // Klikskanas atskanosana
+    public static void klikskana() {
+        atskanot(clickClip);
+    }
 
-	// Pokemona izveidosanas skanas atskanosana
-	public static void izveidosanasSkana() {
-	    atskanot("create.wav");
-	}
+    // Uzbrukuma skanas atskanosana
+    public static void uzbrukumaSkana() {
+        atskanot(attackClip);
+    }
+
+    // Pokemona izveidosanas skanas atskanosana
+    public static void izveidosanasSkana() {
+        atskanot(createClip);
+    }
 }

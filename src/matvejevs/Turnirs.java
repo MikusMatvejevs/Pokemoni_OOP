@@ -86,8 +86,6 @@ public class Turnirs {
 						    gaita += veiktUzbrukumu(speletajs, dators);
 
 						} else {
-						    Skana.atskanot("dodge.wav");
-
 						    speletajs.izvairities();
 						    gaita += speletajs.getVards() + " gatavojas izvairīties!\n";
 						}

@@ -11,6 +11,7 @@ public class Pokedatnis {
 	private static ArrayList<Pokemons> pokemoni = new ArrayList<Pokemons>();
 
 	public static void main(String[] args) {
+		Skana.ieladetSkanas();
 		sakums();
 	}
 
