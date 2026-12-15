@@ -80,7 +80,7 @@ public class Turnirs {
 						}
 
 						if (izvele == 0) {
-						    Skana.atskanot("attack.wav");
+							Skana.uzbrukumaSkana();
 
 						    speletajaStavoklis = "attack";
 						    gaita += veiktUzbrukumu(speletajs, dators);
@@ -103,6 +103,7 @@ public class Turnirs {
 							int datoraIzvele = izveletiesDatoraGajienu(dators);
 
 							if (datoraIzvele == 0) {
+								Skana.uzbrukumaSkana();
 							    datoraStavoklis = "attack";
 							    gaita += veiktUzbrukumu(dators, speletajs);
 							} else {

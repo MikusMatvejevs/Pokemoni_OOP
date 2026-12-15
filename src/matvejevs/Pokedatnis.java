@@ -68,7 +68,7 @@ public class Pokedatnis {
 			}
 
 			String treneris = JOptionPane.showInputDialog(null, "Ievadi trenera vārdu:");
-			if (vards != null)
+			if (treneris != null)
 			    Skana.klikskana();
 			if (treneris == null || treneris.trim().isEmpty()) {
 				JOptionPane.showMessageDialog(null, "Trenera vārds nav ievadīts!");
