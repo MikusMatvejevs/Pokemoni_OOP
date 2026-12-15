@@ -11,13 +11,16 @@ public class Pokedatnis {
 	private static ArrayList<Pokemons> pokemoni = new ArrayList<Pokemons>();
 
 	public static void main(String[] args) {
-	    Skana.ieladetSkanas();
+		Skana.ieladetSkanas();
+	    Skana.saktFonaMuziku();
 
 	    if (Saglabasana.irSaglabajums()) {
 	        Saglabasana.ieladet(pokemoni);
 	    }
 
 	    sakums();
+
+	    Skana.apturetFonaMuziku();
 	}
 
 	// Galvena izvelne

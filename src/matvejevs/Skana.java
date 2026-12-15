@@ -10,12 +10,14 @@ public class Skana {
     private static Clip clickClip;
     private static Clip attackClip;
     private static Clip createClip;
+    private static Clip backgroundClip;
 
     // Skanu ieladesana
     public static void ieladetSkanas() {
         clickClip = ieladetSkanu("click.wav");
         attackClip = ieladetSkanu("attack.wav");
         createClip = ieladetSkanu("create.wav");
+        backgroundClip = ieladetSkanu("background.wav");
     }
 
     // Vienas skanas ieladesana
@@ -66,5 +68,21 @@ public class Skana {
     // Pokemona izveidosanas skanas atskanosana
     public static void izveidosanasSkana() {
         atskanot(createClip);
+    }
+
+    // Fona muzikas atskanosana
+    public static void saktFonaMuziku() {
+        if (backgroundClip != null) {
+            backgroundClip.setFramePosition(0);
+            backgroundClip.loop(Clip.LOOP_CONTINUOUSLY);
+        }
+    }
+
+    // Fona muzikas apturesana
+    public static void apturetFonaMuziku() {
+        if (backgroundClip != null) {
+            backgroundClip.stop();
+            backgroundClip.close();
+        }
     }
 }
