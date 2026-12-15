@@ -113,21 +113,13 @@ public class Pokedatnis {
 			if (tips == null)
 				return;
 
-			String vards = JOptionPane.showInputDialog(null, "Ievadi Pokémonu vārdu:");
-			if (vards != null)
-			    Skana.klikskana();
-			if (vards == null || vards.trim().isEmpty()) {
-				JOptionPane.showMessageDialog(null, "Vārds nav ievadīts!");
-				return;
-			}
+			String vards = ievaditTikaiBurtus("Ievadi Pokémonu vārdu:");
+			if (vards == null)
+			    return;
 
-			String treneris = JOptionPane.showInputDialog(null, "Ievadi trenera vārdu:");
-			if (treneris != null)
-			    Skana.klikskana();
-			if (treneris == null || treneris.trim().isEmpty()) {
-				JOptionPane.showMessageDialog(null, "Trenera vārds nav ievadīts!");
-				return;
-			}
+			String treneris = ievaditTikaiBurtus("Ievadi trenera vārdu:");
+			if (treneris == null)
+			    return;
 
 			Pokemons jaunaisPokemons;
 
@@ -139,6 +131,25 @@ public class Pokedatnis {
 			pokemoni.add(jaunaisPokemons);
 			Skana.izveidosanasSkana();
 			paraditIzveidotoPokemonu(jaunaisPokemons);
+		}
+		
+		// Parbauda vai ievaditi tikai burti
+		private static String ievaditTikaiBurtus(String pazinojums) {
+
+		    while (true) {
+		        String teksts = JOptionPane.showInputDialog(null, pazinojums);
+
+		        if (teksts == null)
+		            return null;
+
+		        teksts = teksts.trim();
+
+		        if (teksts.matches("[\\p{L} ]+"))
+		            return teksts;
+
+		        JOptionPane.showMessageDialog(null,
+		                "Atļauts ievadīt tikai burtus!");
+		    }
 		}
 		
 		// Izveidota Pokemona attelosana
