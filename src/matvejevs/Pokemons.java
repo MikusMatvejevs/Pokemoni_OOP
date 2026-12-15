@@ -65,6 +65,10 @@ public abstract class Pokemons {
 		paralizets = true;
 	}
 
+	public boolean irParalizets() {
+	    return paralizets;
+	}
+	
 	public boolean izlaistGajienu() {
 		if (paralizets) {
 			paralizets = false;

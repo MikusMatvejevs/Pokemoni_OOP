@@ -1,8 +1,17 @@
 package matvejevs;
 
+import java.awt.BorderLayout;
+import java.awt.Dimension;
+import java.awt.GridLayout;
 import java.util.ArrayList;
 
+import javax.swing.BorderFactory;
+import javax.swing.ImageIcon;
+import javax.swing.JLabel;
 import javax.swing.JOptionPane;
+import javax.swing.JPanel;
+import javax.swing.JTextArea;
+import javax.swing.SwingConstants;
 
 public class Turnirs {
 
@@ -39,10 +48,12 @@ public class Turnirs {
 				while (speletajs.irDzivs() && dators.irDzivs() && gajiens <= 30) {
 					
 					String gaita = "\n========== GĀJIENS " + gajiens + " ==========\n";
-					
+					String speletajaStavoklis = "idle";
+					String datoraStavoklis = "idle";
 					// Speletaja gajiens
 					if (speletajs.izlaistGajienu()) {
-						gaita += speletajs.getVards() + " ir paralizēts un izlaiž gājienu!\n";
+					    speletajaStavoklis = "paralyzed";
+					    gaita += speletajs.getVards() + " ir paralizēts un izlaiž gājienu!\n";
 					}else {
 						String[] darbibas = { "Uzbrukt", "Izvairīties", "Padoties" };
 
@@ -52,9 +63,13 @@ public class Turnirs {
 								+ "\nDzīvība: " + dators.getDziviba() + "/" + dators.getMaxDziviba()
 								+ "\n\nIzvēlies savu gājienu:";
 
-						int izvele = JOptionPane.showOptionDialog(null, informacija,
-								"Tavs gājiens", JOptionPane.DEFAULT_OPTION,
-								JOptionPane.QUESTION_MESSAGE, null, darbibas, darbibas[0]);
+						JPanel kaujasPanelis = izveidotKaujasPaneli(
+						        speletajs, dators, informacija,
+						        speletajaStavoklis, datoraStavoklis);
+
+						int izvele = JOptionPane.showOptionDialog(null, kaujasPanelis,
+						        "Tavs gājiens", JOptionPane.DEFAULT_OPTION,
+						        JOptionPane.QUESTION_MESSAGE, null, darbibas, darbibas[0]);
 
 						if (izvele == -1)
 							return;
@@ -65,7 +80,8 @@ public class Turnirs {
 						}
 
 						if (izvele == 0) {
-							gaita += veiktUzbrukumu(speletajs, dators);
+						    speletajaStavoklis = "attack";
+						    gaita += veiktUzbrukumu(speletajs, dators);
 						} else {
 							speletajs.izvairities();
 							gaita += speletajs.getVards() + " gatavojas izvairīties!\n";
@@ -76,12 +92,14 @@ public class Turnirs {
 					if (dators.irDzivs()) {
 
 						if (dators.izlaistGajienu()) {
-							gaita += dators.getVards() + " ir paralizēts un izlaiž gājienu!\n";
+						    datoraStavoklis = "paralyzed";
+						    gaita += dators.getVards() + " ir paralizēts un izlaiž gājienu!\n";
 						} else {
 							int datoraIzvele = izveletiesDatoraGajienu(dators);
 
 							if (datoraIzvele == 0) {
-								gaita += veiktUzbrukumu(dators, speletajs);
+							    datoraStavoklis = "attack";
+							    gaita += veiktUzbrukumu(dators, speletajs);
 							} else {
 								dators.izvairities();
 								gaita += dators.getVards() + " gatavojas izvairīties!\n";
@@ -92,8 +110,12 @@ public class Turnirs {
 					gaita += "\n" + speletajs.getVards() + " HP: " + speletajs.getDziviba()
 							+ " | " + dators.getVards() + " HP: " + dators.getDziviba();
 
-					JOptionPane.showMessageDialog(null, gaita, "Pokémonu turnīrs",
-							JOptionPane.INFORMATION_MESSAGE);
+					JPanel rezultatuPanelis = izveidotKaujasPaneli(
+					        speletajs, dators, gaita,
+					        speletajaStavoklis, datoraStavoklis);
+
+					JOptionPane.showMessageDialog(null, rezultatuPanelis,
+					        "Pokémonu turnīrs", JOptionPane.INFORMATION_MESSAGE);
 
 					gajiens++;
 				}
@@ -114,11 +136,15 @@ public class Turnirs {
 				else
 					rezultats = "Turnīrs beidzās neizšķirti!";
 
-				JOptionPane.showMessageDialog(null,
-						rezultats + "\n\n" +
-						speletajs.getVards() + " HP: " + speletajs.getDziviba() + "\n" +
-						dators.getVards() + " HP: " + dators.getDziviba(),
-						"Turnīra rezultāts", JOptionPane.INFORMATION_MESSAGE);
+				String beiguTeksts = rezultats + "\n\n"
+				        + speletajs.getVards() + " HP: " + speletajs.getDziviba() + "\n"
+				        + dators.getVards() + " HP: " + dators.getDziviba();
+
+				JPanel beiguPanelis = izveidotKaujasPaneli(
+				        speletajs, dators, beiguTeksts, "idle", "idle");
+
+				JOptionPane.showMessageDialog(null, beiguPanelis,
+				        "Turnīra rezultāts", JOptionPane.INFORMATION_MESSAGE);
 			}
 			
 			// Datora gajiena izvele
@@ -191,5 +217,65 @@ public class Turnirs {
 
 			    return null;
 			}
+
+			// Viena Pokemona attelosana
+			private static JPanel izveidotPokemonuPaneli(Pokemons p, String stavoklis) {
+
+				if (!p.irDzivs())
+					stavoklis = "defeated";
+				else if (p.irParalizets())
+					stavoklis = "paralyzed";
+
+				JPanel panelis = new JPanel(new BorderLayout(5, 5));
+				panelis.setBorder(BorderFactory.createTitledBorder(p.getVards()));
+
+				ImageIcon attels = PokemonuAtteli.ieladetAttelu(p, stavoklis);
+
+				JLabel attelaLauks;
+
+				if (attels == null)
+					attelaLauks = new JLabel("Attēls nav atrasts", SwingConstants.CENTER);
+				else
+					attelaLauks = new JLabel(attels, SwingConstants.CENTER);
+
+				JLabel dziviba = new JLabel(
+						"HP: " + p.getDziviba() + " / " + p.getMaxDziviba(),
+						SwingConstants.CENTER);
+
+				panelis.add(attelaLauks, BorderLayout.CENTER);
+				panelis.add(dziviba, BorderLayout.SOUTH);
+
+				return panelis;
+			}
+			
+
+			// Abu Pokemonu kaujas panelis
+			private static JPanel izveidotKaujasPaneli(
+					Pokemons speletajs, Pokemons dators, String pazinojums,
+					String speletajaStavoklis, String datoraStavoklis) {
+
+				JPanel panelis = new JPanel(new BorderLayout(10, 10));
+				panelis.setPreferredSize(new Dimension(540, 300));
+
+				JTextArea teksts = new JTextArea(pazinojums, 4, 38);
+				teksts.setEditable(false);
+				teksts.setLineWrap(true);
+				teksts.setWrapStyleWord(true);
+				teksts.setOpaque(false);
+
+				JPanel pokemonuPanelis = new JPanel(new GridLayout(1, 2, 15, 0));
+
+				pokemonuPanelis.add(
+						izveidotPokemonuPaneli(speletajs, speletajaStavoklis));
+
+				pokemonuPanelis.add(
+						izveidotPokemonuPaneli(dators, datoraStavoklis));
+
+				panelis.add(teksts, BorderLayout.NORTH);
+				panelis.add(pokemonuPanelis, BorderLayout.CENTER);
+
+				return panelis;
+			}
+
 
 }
