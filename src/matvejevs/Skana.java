@@ -39,4 +39,19 @@ public class Skana {
 			System.out.println("Neizdevas atskanot skanu: " + e.getMessage());
 		}
 	}
+	
+	// Klikskanas atskanosana
+	public static void klikskana() {
+	    atskanot("click.wav");
+	}
+	
+	// Uzbrukuma skanas atskanosana
+	public static void uzbrukumaSkana() {
+	    atskanot("attack.wav");
+	}
+
+	// Pokemona izveidosanas skanas atskanosana
+	public static void izveidosanasSkana() {
+	    atskanot("create.wav");
+	}
 }

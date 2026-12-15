@@ -80,11 +80,16 @@ public class Turnirs {
 						}
 
 						if (izvele == 0) {
+						    Skana.atskanot("attack.wav");
+
 						    speletajaStavoklis = "attack";
 						    gaita += veiktUzbrukumu(speletajs, dators);
+
 						} else {
-							speletajs.izvairities();
-							gaita += speletajs.getVards() + " gatavojas izvairīties!\n";
+						    Skana.atskanot("dodge.wav");
+
+						    speletajs.izvairities();
+						    gaita += speletajs.getVards() + " gatavojas izvairīties!\n";
 						}
 					}
 

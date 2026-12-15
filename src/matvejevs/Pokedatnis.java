@@ -22,6 +22,10 @@ public class Pokedatnis {
 
 			int izvele = JOptionPane.showOptionDialog(null, "Izvēlies darbību:", "Pokémon",
 					JOptionPane.DEFAULT_OPTION, JOptionPane.QUESTION_MESSAGE, null, izveles, izveles[0]);
+			
+			if (izvele != -1) {
+			    Skana.klikskana();
+			}
 
 			if (izvele == -1 || izvele == 4)
 				return;
@@ -49,16 +53,23 @@ public class Pokedatnis {
 			String tips = (String) JOptionPane.showInputDialog(null, "Izvēlies Pokémonu tipu:", "Jauns Pokémon",
 					JOptionPane.QUESTION_MESSAGE, null, tipi, tipi[0]);
 
+			if (tips != null)
+			    Skana.klikskana();
+			
 			if (tips == null)
 				return;
 
 			String vards = JOptionPane.showInputDialog(null, "Ievadi Pokémonu vārdu:");
+			if (vards != null)
+			    Skana.klikskana();
 			if (vards == null || vards.trim().isEmpty()) {
 				JOptionPane.showMessageDialog(null, "Vārds nav ievadīts!");
 				return;
 			}
 
 			String treneris = JOptionPane.showInputDialog(null, "Ievadi trenera vārdu:");
+			if (vards != null)
+			    Skana.klikskana();
 			if (treneris == null || treneris.trim().isEmpty()) {
 				JOptionPane.showMessageDialog(null, "Trenera vārds nav ievadīts!");
 				return;
@@ -72,6 +83,7 @@ public class Pokedatnis {
 			    jaunaisPokemons = new UdensP(vards.trim(), treneris.trim(), 1);
 			
 			pokemoni.add(jaunaisPokemons);
+			Skana.izveidosanasSkana();
 			paraditIzveidotoPokemonu(jaunaisPokemons);
 		}
 		
@@ -128,6 +140,8 @@ public class Pokedatnis {
 
 			String izvele = (String) JOptionPane.showInputDialog(null, pazinojums, "Pokémonu izvēle",
 					JOptionPane.QUESTION_MESSAGE, null, izveles, izveles[0]);
+			if (izvele != null)
+			    Skana.klikskana();
 
 			if (izvele == null)
 				return null;
@@ -152,6 +166,7 @@ public class Pokedatnis {
 
 			if (izvele == -1)
 				return;
+			Skana.klikskana();
 
 			switch (izvele) {
 			case 0:
