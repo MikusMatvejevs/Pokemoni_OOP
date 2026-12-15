@@ -189,12 +189,25 @@ public class Turnirs {
 					}
 				}
 
+				// Udens Pokemonam ir iespeja atjaunot dzivibu
+				if (uzbrucejs instanceof UdensP) {
+
+				    if (uzbrucejs.getDziviba() < uzbrucejs.getMaxDziviba()
+				            && ((UdensP) uzbrucejs).atjaunoties()) {
+
+				        uzbrucejs.dziedet(10);
+
+				        pazinojums += uzbrucejs.getVards()
+				                + " atjaunoja 10 HP!\n";
+				    }
+				}
 				if (!aizsargs.irDzivs()) {
 					pazinojums += aizsargs.getVards() + " ir uzvarēts!\n";
 				}
 
 				return pazinojums;
 			}
+			
 			
 			// Pokemonu izvele turniram
 			private static Pokemons izveletiesPokemonu(

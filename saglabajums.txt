@@ -1,1 +1,11 @@
-0
+1
+Elektriskais
+rr
+rr
+1
+100
+100
+15
+1
+false
+false

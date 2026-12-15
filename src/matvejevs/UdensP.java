@@ -17,4 +17,9 @@ public class UdensP extends Pokemons {
 	public String noteiktTipu() {
 		return "Ūdens";
 	}
+	
+	// Ipasa speja atjaunoties
+	public boolean atjaunoties() {
+	    return Math.random() < 0.30;
+	}
 }

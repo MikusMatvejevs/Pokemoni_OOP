@@ -98,6 +98,13 @@ public abstract class Pokemons {
 		if (dziviba > maxDziviba)
 			dziviba = maxDziviba;
 	}
+		// Dzivibas atjaunosana
+		public void dziedet(int daudzums) {
+		    dziviba += daudzums;
+
+		    if (dziviba > maxDziviba)
+		        dziviba = maxDziviba;
+	}
 
 	public void attistities() {
 		if (limenis < 10) {
