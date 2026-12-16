@@ -113,11 +113,15 @@ public class Pokedatnis {
 
 		        teksts = teksts.trim();
 
-		        if (teksts.matches("[\\p{L} ]+"))
-		            return teksts;
-
-		        JOptionPane.showMessageDialog(null,
+		        if (!teksts.matches("[\\p{L} ]+")) {
+		            JOptionPane.showMessageDialog(null,
 		                "Atļauts ievadīt tikai burtus!");
+		        } else if (teksts.length() > 20) {
+		            JOptionPane.showMessageDialog(null,
+		                 "Maksimālais garums ir 20 rakstzīmes!");
+		        }else {
+		        	 return teksts;
+		        }
 		    }
 		}
 		
