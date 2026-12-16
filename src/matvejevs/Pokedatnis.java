@@ -5,8 +5,6 @@ import java.awt.BorderLayout;
 import java.awt.Dimension;
 import java.awt.GridLayout;
 import java.awt.Image;
-
-import javax.swing.BorderFactory;
 import javax.swing.ImageIcon;
 import javax.swing.JLabel;
 import javax.swing.JPanel;
@@ -67,42 +65,6 @@ public class Pokedatnis {
 				break;
 			case 4:
 			    parvalditSpelesProgresu();
-			    break;
-			case 5:
-			    if (!Saglabasana.irSaglabajums()) {
-			        JOptionPane.showMessageDialog(null,
-			                "Nav atrasts saglabājuma fails!");
-			        break;
-			    }
-
-			    int ieladesana = JOptionPane.showConfirmDialog(null,
-			            "Vai vēlies ielādēt saglabājumu?\nEsošais progress tiks aizvietots.",
-			            "Ielādēt spēli",
-			            JOptionPane.YES_NO_OPTION);
-
-			    if (ieladesana == JOptionPane.YES_OPTION) {
-			        Saglabasana.ieladet(pokemoni);
-			    }
-			    break;
-
-			case 6:
-			    int apstiprinajums = JOptionPane.showConfirmDialog(null,
-			            "Vai tiešām vēlies sākt no jauna?\nViss progress tiks dzēsts!",
-			            "Sākt no jauna",
-			            JOptionPane.YES_NO_OPTION,
-			            JOptionPane.WARNING_MESSAGE);
-
-			    if (apstiprinajums == JOptionPane.YES_OPTION) {
-			        pokemoni.clear();
-
-			        if (Saglabasana.dzestSaglabajumu()) {
-			            JOptionPane.showMessageDialog(null,
-			                    "Progress veiksmīgi izdzēsts!");
-			        } else {
-			            JOptionPane.showMessageDialog(null,
-			                    "Progress notīrīts, bet saglabājuma failu neizdevās izdzēst!");
-			        }
-			    }
 			    break;
 			}
 		}
