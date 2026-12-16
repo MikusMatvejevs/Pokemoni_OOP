@@ -2,9 +2,16 @@ package matvejevs;
 import java.util.ArrayList;
 import javax.swing.JOptionPane;
 import java.awt.BorderLayout;
+import java.awt.Dimension;
+import java.awt.GridLayout;
+import java.awt.Image;
+
+import javax.swing.BorderFactory;
 import javax.swing.ImageIcon;
 import javax.swing.JLabel;
 import javax.swing.JPanel;
+import javax.swing.JScrollPane;
+import javax.swing.JTextArea;
 import javax.swing.SwingConstants;
 
 public class Pokedatnis {
@@ -183,13 +190,59 @@ public class Pokedatnis {
 				return;
 			}
 
-			String teksts = "";
-			for (int i = 0; i < pokemoni.size(); i++) {
-				teksts += (i + 1) + ". " + pokemoni.get(i).apskatitAtributus() + "\n\n";
-			}
+		    JPanel sarakstaPanelis = new JPanel(new GridLayout(0, 1, 5, 5));
 
-			JOptionPane.showMessageDialog(null, teksts, "Pokémonu saraksts", JOptionPane.INFORMATION_MESSAGE);
-		}
+			for (int i = 0; i < pokemoni.size(); i++) {
+				  Pokemons p = pokemoni.get(i);
+
+			        // Izvelas Pokemon attela stavokli
+			        String stavoklis = "idle";
+
+			        if (!p.irDzivs())
+			            stavoklis = "defeated";
+			        else if (p.irParalizets())
+			            stavoklis = "paralyzed";
+
+			        // Ielade Pokemona attelu
+			        ImageIcon attels = PokemonuAtteli.ieladetAttelu(p, stavoklis);
+
+			        JLabel attelaLauks;
+
+			        if (attels == null) {
+			            attelaLauks = new JLabel("Attēls nav atrasts");
+			        }else {
+			        	Image bilde = attels.getImage().getScaledInstance(
+			                    65, 65, Image.SCALE_SMOOTH);
+			            attelaLauks = new JLabel(new ImageIcon(bilde));
+			        }
+			        
+			        // Pokemona atributi
+			        JTextArea atributi = new JTextArea(p.apskatitAtributus(), 7, 25);
+			        atributi.setEditable(false);
+			        atributi.setLineWrap(true);
+			        atributi.setWrapStyleWord(true);
+			        atributi.setOpaque(false);
+
+			        // Viena Pokemona panelis
+			        JPanel pokemonPanelis = new JPanel(new BorderLayout(10, 0));
+
+			        pokemonPanelis.add(attelaLauks, BorderLayout.WEST);
+			        pokemonPanelis.add(atributi, BorderLayout.CENTER);
+
+			        sarakstaPanelis.add(pokemonPanelis);
+			    }
+
+			    // Scroll pane, ja Pokemonu ir daudz
+			    JScrollPane ritjosla = new JScrollPane(
+			            sarakstaPanelis,
+			            JScrollPane.VERTICAL_SCROLLBAR_AS_NEEDED,
+			            JScrollPane.HORIZONTAL_SCROLLBAR_NEVER);
+
+			    ritjosla.setPreferredSize(new Dimension(550, 450));
+
+			    JOptionPane.showMessageDialog(null, ritjosla,
+			            "Pokémonu saraksts", JOptionPane.INFORMATION_MESSAGE);
+			}
 		
 		// Izveleta Pokemona sanemsana
 		private static Pokemons izveletiesPokemonu(String pazinojums) {

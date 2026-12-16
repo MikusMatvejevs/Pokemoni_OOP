@@ -57,10 +57,8 @@ public class Saglabasana {
         if (!irSaglabajums())
             return false;
 
-        try {
-            BufferedReader lasitajs = new BufferedReader(
-                    new FileReader(FAILA_NOSAUKUMS));
-
+        try (BufferedReader lasitajs = new BufferedReader(
+		        new FileReader(FAILA_NOSAUKUMS))) {
             int skaits = Integer.parseInt(lasitajs.readLine());
 
             if (skaits < 0)
