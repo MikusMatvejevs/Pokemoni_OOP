@@ -19,7 +19,7 @@ public abstract class Pokemons {
 		paralizets = false;
 		uzvaras = 0;
 	}
-	
+
 	// Pievieno uzvaru
 	public void pievienotUzvaru() {
 	    uzvaras++;
@@ -72,7 +72,7 @@ public abstract class Pokemons {
 	public int getMaxDziviba() {
 		return maxDziviba;
 	}
-	
+
 	public int getAttelaNumurs() {
 	    return attelaNumurs;
 	}
@@ -93,7 +93,7 @@ public abstract class Pokemons {
 	public boolean irParalizets() {
 	    return paralizets;
 	}
-	
+
 	public boolean izlaistGajienu() {
 		if (paralizets) {
 			paralizets = false;
@@ -123,16 +123,16 @@ public abstract class Pokemons {
 		if (dziviba > maxDziviba)
 			dziviba = maxDziviba;
 	}
-		// Dzivibas atjaunosana
-		public void dziedet(int daudzums) {
-		    dziviba += daudzums;
 
-		    if (dziviba > maxDziviba)
-		        dziviba = maxDziviba;
+	// Dzivibas atjaunosana
+	public void dziedet(int daudzums) {
+	    dziviba += daudzums;
+
+	    if (dziviba > maxDziviba)
+	        dziviba = maxDziviba;
 	}
 
 	public boolean attistities() {
-
 	    int vajadzigasUzvaras = vajadziguUzvaruSkaits();
 
 	    if (vajadzigasUzvaras == 0 || uzvaras < vajadzigasUzvaras)
@@ -156,9 +156,10 @@ public abstract class Pokemons {
 				"\nDzīvība: " + dziviba + "/" + maxDziviba +
 				"\nUzbrukuma spēks: " + speks +
 				"\nStatuss: " + (paralizets ? "Paralizēts" : "Normāls") +
-				"\nUzvaras: " + uzvaras + "/" + (vajadziguUzvaruSkaits() == 0 ? "Maksimālais līmenis" : vajadziguUzvaruSkaits());
+				"\nUzvaras: " + uzvaras + "/" +
+				(vajadziguUzvaruSkaits() == 0 ? "Maksimālais līmenis" : vajadziguUzvaruSkaits());
 	}
-	
+
 	// Parbauda vai Pokemons ir izvairījies
 	public boolean irIzvairas() {
 	    return izvairas;
@@ -167,7 +168,7 @@ public abstract class Pokemons {
 	// Saglabato datu atjaunosana
 	public void atjaunotSaglabatosDatus(int limenis, int dziviba,
 	        int maxDziviba, int speks, int attelaNumurs,
-	        boolean izvairas, boolean paralizets) {
+	        boolean izvairas, boolean paralizets, int uzvaras) {
 
 	    this.limenis = limenis;
 	    this.dziviba = dziviba;
@@ -176,5 +177,6 @@ public abstract class Pokemons {
 	    this.attelaNumurs = attelaNumurs;
 	    this.izvairas = izvairas;
 	    this.paralizets = paralizets;
+	    this.uzvaras = uzvaras;
 	}
 }
