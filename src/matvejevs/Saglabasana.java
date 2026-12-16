@@ -38,6 +38,7 @@ public class Saglabasana {
                 rakstitajs.println(p.getAttelaNumurs());
                 rakstitajs.println(p.irIzvairas());
                 rakstitajs.println(p.irParalizets());
+                rakstitajs.println(p.getUzvaras());
             }
 
             rakstitajs.close();
