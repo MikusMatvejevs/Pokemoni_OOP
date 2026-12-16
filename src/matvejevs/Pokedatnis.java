@@ -263,14 +263,23 @@ public class Pokedatnis {
 				}
 				break;
 			case 1:
-				int vecaisLimenis = p.getLimenis();
-				p.attistities();
+				if (p.getLimenis() >= 10) {
+			        JOptionPane.showMessageDialog(null,
+			                "Pokémons jau sasniedzis maksimālo līmeni!");
+			    }
+			    else if (p.getUzvaras() < p.vajadziguUzvaruSkaits()) {
+			        JOptionPane.showMessageDialog(null,
+			                "Nepietiek uzvaru!\n"
+			                + "Nepieciešamas: " + p.vajadziguUzvaruSkaits()
+			                + "\nPašlaik ir: " + p.getUzvaras());
+			    }
+			    else {
+			        p.attistities();
 
-				if (p.getLimenis() == vecaisLimenis)
-					JOptionPane.showMessageDialog(null, "Pokémons jau sasniedzis maksimālo līmeni!");
-				else
-					JOptionPane.showMessageDialog(null, p.getVards() + " attīstījās!\n" +
-							p.apskatitAtributus());
+			        JOptionPane.showMessageDialog(null,
+			                p.getVards() + " attīstījās!\n"
+			                + p.apskatitAtributus());
+			    }
 				break;
 
 			case 2:

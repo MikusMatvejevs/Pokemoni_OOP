@@ -126,20 +126,48 @@ public class Turnirs {
 
 				// Turnira rezultats
 				String rezultats;
+				Pokemons uzvaretajs = null;
 
-				if (padevas)
-					rezultats = "Tu padevies! Uzvarēja " + dators.getVards() + "!";
-				else if (!speletajs.irDzivs())
-					rezultats = "Uzvarēja " + dators.getVards() + "!";
-				else if (!dators.irDzivs())
-					rezultats = "Uzvarēja " + speletajs.getVards() + "!";
-				else if (speletajs.getDziviba() > dators.getDziviba())
-					rezultats = "Pēc 30 gājieniem uzvarēja " + speletajs.getVards() + "!";
-				else if (dators.getDziviba() > speletajs.getDziviba())
-					rezultats = "Pēc 30 gājieniem uzvarēja " + dators.getVards() + "!";
-				else
-					rezultats = "Turnīrs beidzās neizšķirti!";
+				if (padevas) {
+				    uzvaretajs = dators;
+				    rezultats = "Tu padevies! Uzvarēja " + dators.getVards() + "!";
+				}
+				else if (!speletajs.irDzivs()) {
+				    uzvaretajs = dators;
+				    rezultats = "Uzvarēja " + dators.getVards() + "!";
+				}
+				else if (!dators.irDzivs()) {
+				    uzvaretajs = speletajs;
+				    rezultats = "Uzvarēja " + speletajs.getVards() + "!";
+				}
+				else if (speletajs.getDziviba() > dators.getDziviba()) {
+				    uzvaretajs = speletajs;
+				    rezultats = "Pēc 30 gājieniem uzvarēja " + speletajs.getVards() + "!";
+				}
+				else if (dators.getDziviba() > speletajs.getDziviba()) {
+				    uzvaretajs = dators;
+				    rezultats = "Pēc 30 gājieniem uzvarēja " + dators.getVards() + "!";
+				}
+				else {
+				    rezultats = "Turnīrs beidzās neizšķirti!";
+				}
 
+				// Pievieno uzvaru uzvaretajam Pokemonam
+				if (uzvaretajs != null) {
+				    uzvaretajs.pievienotUzvaru();
+
+				    int vajadzigasUzvaras = uzvaretajs.vajadziguUzvaruSkaits();
+
+				    rezultats += "\n\n" + uzvaretajs.getVards() + " ieguva uzvaru!";
+
+				    if (vajadzigasUzvaras > 0) {
+				        rezultats += "\nUzvaras: " + uzvaretajs.getUzvaras()
+				                + "/" + vajadzigasUzvaras;
+				    } else {
+				        rezultats += "\nSasniegts maksimālais līmenis!";
+				    }
+				}
+				
 				String beiguTeksts = rezultats + "\n\n"
 				        + speletajs.getVards() + " HP: " + speletajs.getDziviba() + "\n"
 				        + dators.getVards() + " HP: " + dators.getDziviba();

@@ -3,7 +3,7 @@ package matvejevs;
 public abstract class Pokemons {
 	// Atribūti
 	private String vards, treneris;
-	private int limenis, dziviba, maxDziviba, speks, attelaNumurs;
+	private int limenis, dziviba, maxDziviba, speks, attelaNumurs, uzvaras;
 	private boolean izvairas, paralizets;
 
 	// Konstruktors
@@ -17,6 +17,31 @@ public abstract class Pokemons {
 		attelaNumurs = (int)(Math.random() * 2) + 1;
 		izvairas = false;
 		paralizets = false;
+		uzvaras = 0;
+	}
+	
+	// Pievieno uzvaru
+	public void pievienotUzvaru() {
+	    uzvaras++;
+	}
+
+	// Atgriez uzvaru skaitu
+	public int getUzvaras() {
+	    return uzvaras;
+	}
+
+	// Nosaka nepieciesamo uzvaru skaitu
+	public int vajadziguUzvaruSkaits() {
+	    if (limenis >= 10)
+	        return 0;
+
+	    int skaits = 1;
+
+	    for (int i = 1; i < limenis; i++) {
+	        skaits *= 2;
+	    }
+
+	    return skaits;
 	}
 
 	// Abstraktas metodes
@@ -106,13 +131,21 @@ public abstract class Pokemons {
 		        dziviba = maxDziviba;
 	}
 
-	public void attistities() {
-		if (limenis < 10) {
-			limenis++;
-			speks += 2;
-			maxDziviba += 5;
-			dziviba = maxDziviba;
-		}
+	public boolean attistities() {
+
+	    int vajadzigasUzvaras = vajadziguUzvaruSkaits();
+
+	    if (vajadzigasUzvaras == 0 || uzvaras < vajadzigasUzvaras)
+	        return false;
+
+	    uzvaras -= vajadzigasUzvaras;
+
+	    limenis++;
+	    speks += 2;
+	    maxDziviba += 5;
+	    dziviba = maxDziviba;
+
+	    return true;
 	}
 
 	public String apskatitAtributus() {
@@ -122,7 +155,8 @@ public abstract class Pokemons {
 				"\nLīmenis: " + limenis +
 				"\nDzīvība: " + dziviba + "/" + maxDziviba +
 				"\nUzbrukuma spēks: " + speks +
-				"\nStatuss: " + (paralizets ? "Paralizēts" : "Normāls");
+				"\nStatuss: " + (paralizets ? "Paralizēts" : "Normāls") +
+				"\nUzvaras: " + uzvaras + "/" + (vajadziguUzvaruSkaits() == 0 ? "Maksimālais līmenis" : vajadziguUzvaruSkaits());
 	}
 	
 	// Parbauda vai Pokemons ir izvairījies
